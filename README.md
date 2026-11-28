@@ -22,7 +22,7 @@ above:
 (System.String, UnityEngine.Vector3, UnityEngine.Quaternion, System.Object[])
 ```
 
-## Finding MasterRestorePlayerHealth
+## How to find get_health and set_health
 
 1. Search for `MasterRestorePlayerHealth`.
 
@@ -33,7 +33,7 @@ above:
 
 **Second result:**
 - This is the obfuscated method directly below the first one.
-- It is another `MasterRestorePlayerHealth`, but with different parameters.
+- It is another `MasterRestorePlayerHealth`, but is obfuscated with different parameters.
 
 It should look something like this:
 
@@ -43,7 +43,7 @@ public void MasterRestorePlayerHealth(obf, obf, int obf, float obf) { }
 private void obf(GameCombatManager.obf, int obf, float obf) { }
 ```
 
-3. Check the first parameter of the second method. It should be:
+3. Check the first parameter of the second method. (PlayerData is obfuscated though!) It should be:
 
 ```csharp
 GameCombatManager.PlayerData
