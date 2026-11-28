@@ -124,6 +124,39 @@ search `(System.Func<System.String,System.String>)` last result, count down 11
 
 ## set master
 
+## Finding SetMasterClient
+
+Use this regex in Notepad++:
+
+```regex
+public\s+static\s+bool\s+\w+\s*\(\s*PHOTONPLAYERNAME\s+\w+\s*\)
+```
+
+**Important:** Replace `PHOTONPLAYERNAME` with the obfuscated PhotonPlayer type from your own build.
+
+### How to find your PhotonPlayer type
+
+1. Search for `get_PhotonPlayer`.
+2. Look for something similar to:
+
+```csharp
+public OBFUSCATEDNAME get_PhotonPlayer() { }
+```
+
+3. Copy the obfuscated return type. It will look like a random combination of letters.
+4. Replace `PHOTONPLAYERNAME` in the regex with that type.
+
+For example, if your build uses `IJBHGCPJGCH`, the regex becomes:
+
+```regex
+public\s+static\s+bool\s+\w+\s*\(\s*IJBHGCPJGCH\s+\w+\s*\)
+```
+
+5. Search using the updated regex.
+
+The method name and parameter name can change between builds, so the regex uses `\w+` to match them.
+
+shittier method:
 search term -> `"RecRoom.Networking.Instantiation.Runtime.dll", "RecRoom.Networking"`
 
 find out what NAME is. just search somethinng like `get_NetworkedPlayer` you'll see `RecRoom.Networking.DataTypes.JNIVCIZIPSX` JNIVCIZIPSX will be different.
