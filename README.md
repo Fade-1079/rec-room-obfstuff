@@ -1,26 +1,64 @@
 # rec-room-obfstuff
 
-## instantiate
+## Finding Instantiate
 
-instantiate lives in `RecRoom.Networking.Instantiation.Runtime.dll`, `RecRoom.Networking`
+The instantiate methods are located in:
 
-params are:
+```text
+RecRoom.Networking.Instantiation.Runtime.dll
+RecRoom.Networking
+```
+
+### Method parameters
+
+The main instantiate method has these parameters:
 
 ```text
 (System.String, UnityEngine.Vector3, UnityEngine.Quaternion, UnityEngine.Vector3, RecRoom.Foundation.ViewId, RecRoom.DataLayer.CreationInstantiationParameters, System.Boolean)
 ```
 
-parameters of method below are:
+The method below it has:
 
 ```text
 (RecRoom.Networking.InstantiateParameters&)
 ```
 
-above:
+The method above it has:
 
 ```text
 (System.String, UnityEngine.Vector3, UnityEngine.Quaternion, System.Object[])
 ```
+
+### Regex searches (another method) 
+
+**Main regex:**
+
+```regex
+public\s+static\s+GameObject.*string.*Vector3.*Quaternion
+```
+
+**Alternative regex:**
+
+```regex
+public\s+static\s+GameObject.*string.*Vector3.*Quaternion.*bool.*bool
+```
+
+The alternative also searches for two `bool` parameters.
+
+### Identifying the methods
+
+You should see a few results, including these methods:
+
+```csharp
+public static GameObject Instantiate
+public static GameObject InstantiateEx
+public static GameObject InstantiateSceneObjectEx
+public static GameObject InstantiateSceneObject
+```
+
+**Important:** These methods may appear in a different order depending on the version, so don't rely on their order.
+
+The exact parameter types and method names may also vary between versions.
 
 ## How to find get_health and set_health
 
