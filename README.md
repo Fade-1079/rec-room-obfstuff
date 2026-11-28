@@ -124,7 +124,68 @@ then 2 Booleans above that.
 
 ## Playerlist
 
-search `"RecRoom.Networking.Instantiation.Runtime.dll"` then search `System.Collections.Generic.IReadOnlyList<`, there is 2
+### Finding get_playerList and get_otherPlayers
+
+1. Search for `Get_PhotonPlayer`.
+
+2. Look for a method similar to this:
+
+```csharp
+public OBFUSCATEDPHOTONPLAYER get_PhotonPlayer() { }
+```
+
+The return type `OBFUSCATEDPHOTONPLAYER` will be obfuscated. It might look like random letters, for example:
+
+```csharp
+public IJBHGCPJGCH get_PhotonPlayer() { }
+```
+
+3. Copy the obfuscated type name and add `[]` to the end.
+
+For example, if the type is `IJBHGCPJGCH`, search for:
+
+```csharp
+IJBHGCPJGCH[]
+```
+
+4. Search through the results until you find a group of methods that looks similar to this:
+
+```csharp
+public static obfuscated obfuscated() { }
+
+public static obfuscated[] obfuscated() { }
+
+public static obfuscated[] obfuscated() { }
+
+public static IReadOnlyList<obfuscated> obfuscated(bool obfuscated) { }
+```
+
+5. There should be two methods that return an obfuscated array:
+
+```csharp
+public static obfuscated[] obfuscated() { }
+```
+
+- **First one:** `get_playerList`
+- **Second one:** `get_otherPlayers`
+
+The method names will be obfuscated, so use their order to identify them.
+
+### Alternative Method to find get_playerlist and get_otherPlayers
+
+1. Search for:
+
+```text
+"RecRoom.Networking.Instantiation.Runtime.dll"
+```
+
+2. Then search for:
+
+```text
+System.Collections.Generic.IReadOnlyList<
+```
+
+There should be 2 results, similar to:
 
 ```csharp
 System.Collections.Generic.IReadOnlyList<RecRoom.Networking.DataTypes.JNIVCIZIPSX> YENVYXZQREK(System.Boolean)
@@ -132,13 +193,13 @@ System.Collections.Generic.IReadOnlyList<RecRoom.Networking.DataTypes.JNIVCIZIPS
 System.Collections.Generic.IReadOnlyList<RecRoom.Networking.DataTypes.JNIVCIZIPSX> ZXOGAFLDDTP(System.Boolean)
 ```
 
-above them are:
+3. Above them, you should find a method similar to:
 
 ```csharp
 RecRoom.Networking.DataTypes.JNIVCIZIPSX ENKLWSKEEBX(System.Int32)
 ```
 
----
+The names and types may change between builds, so look at the method structure rather than relying on the exact obfuscated names.
 
 ## getExecParams
 
