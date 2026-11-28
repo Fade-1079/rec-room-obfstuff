@@ -22,23 +22,61 @@ above:
 (System.String, UnityEngine.Vector3, UnityEngine.Quaternion, System.Object[])
 ```
 
----
+## Finding MasterRestorePlayerHealth
 
-## get health's
+1. Search for `MasterRestorePlayerHealth`.
 
-```text
-"Assembly-CSharp.dll", "", "DownButNotOutRespawnCondition", ".ctor", 2
-```
+2. You should find 2 results.
+
+**First result:**
+- This one takes a `PhotonPlayer`.
+
+**Second result:**
+- This is the obfuscated method directly below the first one.
+- It is another `MasterRestorePlayerHealth`, but with different parameters.
+
+It should look something like this:
 
 ```csharp
-System.Void .ctor(System.Object, System.IntPtr)
+public void MasterRestorePlayerHealth(obf, obf, int obf, float obf) { }
+
+private void obf(GameCombatManager.obf, int obf, float obf) { }
 ```
 
-now under that you'll see a method with the param `(System.Action<RecRoom.Networking.DataTypes.JNIVCIZIPSX>)` might not be JNIVCIZIPSX depending on the build
+3. Check the first parameter of the second method. It should be:
 
-find 5 `System.Int32 OYZMUFUBIWD()` undere that no params OYZMUFUBIWD is not gonna be the name since this is probably a different build
+```csharp
+GameCombatManager.PlayerData
+```
 
----
+## Finding get_health and set_health
+
+4. Search for:
+
+```csharp
+class GameCombatManager.THENAMEYOUFOUND
+```
+
+Replace `THENAMEYOUFOUND` with the class name you found in the previous step.
+
+5. Inside that class, count down to the 5th method.
+
+It should look something like:
+
+```csharp
+public int obf() { }
+```
+
+This is `get_health`.
+
+6. Directly below it, you should find:
+
+```csharp
+public void obf(int obf) { }
+```
+
+This is `set_health`.
+
 
 ## getmasterclient
 
