@@ -119,6 +119,8 @@ This is `set_health`.
 ## getmasterclient
 
 search `(System.Func<System.String,System.String>)` last result, count down 11
+if you have a regular dump.cs (in the normal format most dumps use)
+search exactly: `Func<String,String>`
 
 ---
 
