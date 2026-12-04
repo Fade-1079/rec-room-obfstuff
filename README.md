@@ -1,5 +1,8 @@
 # rec-room-obfstuff
 
+written by @fade1079 on discord
+if you need help lmk on discord
+
 ## Finding Instantiate
 
 The instantiate methods are located in:
