@@ -116,9 +116,9 @@ public void obf(int obf) { }
 This is `set_health`.
 
 
-## Get_MasterClient
+## GetMasterClient
 
-Search GitHub for:
+Search for:
 
 `"Func<String,String>"`
 
@@ -126,7 +126,7 @@ Alternatively, search for:
 
 `"System.Func<System.String,System.String>"`
 
-If you find a `dump.cs` file: (in a dump with the system. before the data types
+with a `dump.cs` file: (in a dump with the system. before the data types)
 1. Open the file.
 2. Search for `(System.Func<System.String,System.String>)`.
 3. Locate the last result.
