@@ -116,13 +116,23 @@ public void obf(int obf) { }
 This is `set_health`.
 
 
-## getmasterclient
+## Get_MasterClient
 
-search `(System.Func<System.String,System.String>)` last result, count down 11
-if you have a regular dump.cs (in the normal format most dumps use)
-search exactly: `Func<String,String>`
+Search GitHub for:
 
----
+`"Func<String,String>"`
+
+Alternatively, search for:
+
+`"System.Func<System.String,System.String>"`
+
+If you find a `dump.cs` file: (in a dump with the system. before the data types
+1. Open the file.
+2. Search for `(System.Func<System.String,System.String>)`.
+3. Locate the last result.
+4. Count backwards 11 entries.
+
+Alternatively, search for `PhotonPlayer` (PhotonPlayer is obfuscated in mosty builds so check it by searching get_photonplayer and getting the return value. look for `public static PhotonPlayerYouFound`, then inspect each match.
 
 ## set master
 
