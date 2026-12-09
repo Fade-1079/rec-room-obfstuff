@@ -63,6 +63,44 @@ public static GameObject InstantiateSceneObject
 
 The exact parameter types and method names may also vary between versions.
 
+## Finding Set Text
+
+### MultiPlayerEditableText
+
+Inside the `MultiPlayerEditableText` class.
+
+The method will look like:
+
+```csharp
+private void OBF(int OBF, string OBF, bool OBF, bool OBF) { }
+```
+
+### Older versions (possibly 2020)
+
+In older versions, the method may not be obfuscated and will look like:
+
+```csharp
+private void SynchronizedMessageSet(int i, string newMessage) { }
+```
+
+### MultiPlayerEditableTextV2
+
+Inside the `MultiPlayerEditableTextV2` class, look for these method signatures:
+
+```csharp
+METHOD(System.Void, (MultiPlayerEditableText*, System.Int32, System.String, System.Boolean, System.Boolean, MethodInfo*))
+
+METHOD(System.Void, (MultiPlayerEditableTextV2*, System.String, MethodInfo*))
+```
+
+**SynchronizedMessageSet will look like:**
+
+```csharp
+private void OBF(string OBF, bool OBF) { }
+```
+
+
+
 ## Finding OpRaiseEvent
 
 **Regexes:**
