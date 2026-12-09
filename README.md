@@ -86,7 +86,7 @@ OBF(byte OBF, object OBF, OBF OBF, SendOptions OBF) { }
 There are multiple results, so look for the one matching:
 
 ```csharp
-public virtual bool OpRaiseEvent(byte eventCode, object customEventContent, RaiseEventOptions raiseEventOptions, SendOptions sendOptions) { }
+ bool OpRaiseEvent(byte eventCode, object customEventContent, RaiseEventOptions raiseEventOptions, SendOptions sendOptions) { }
 ```
 
 
