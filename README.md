@@ -560,6 +560,40 @@ The method directly below it should be:
 private void OBF(int OBF) { }
 ```
 
+# Finding Set_DominantHand
+
+In the `Player` class, find:
+
+```csharp
+public PlayerHand get_DominantHand() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(PlayerHand OBF) { }
+```
+
+This is `set_DominantHand(PlayerHand value)`.
+
+---
+
+# Finding Set_IsRespawning
+
+In the `Player` class, find:
+
+```csharp
+public bool get_IsRespawning() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(bool OBF) { }
+```
+
+This is `set_IsRespawning(bool value)`.
+
 This is `set_PlayerId(int value)`.
 
 I will probably add more to this but i think this is enough
