@@ -526,6 +526,40 @@ private enum THISISOBFUSCATEDPROBABLY.THISISOBFUSCATEDPROBABLY
     public const THISISOBFUSCATEDPROBABLY.THISISOBFUSCATEDPROBABLY DestroyImmediately = 131072;
 }
 ```
+# Finding Set_Ping
 
+Both methods are in the `Player` class.
+
+Find:
+
+```csharp
+public virtual int get_Ping() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(int OBF) { }
+```
+
+This is `set_Ping(int value)`.
+
+---
+
+# Finding Set_PlayerId
+
+In the `Player` class, find:
+
+```csharp
+public int get_PlayerId() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(int OBF) { }
+```
+
+This is `set_PlayerId(int value)`.
 
 I will probably add more to this but i think this is enough
