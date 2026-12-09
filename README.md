@@ -63,6 +63,33 @@ public static GameObject InstantiateSceneObject
 
 The exact parameter types and method names may also vary between versions.
 
+## Finding OpRaiseEvent
+
+**Regexes:**
+
+```regex
+^(?=.*\bpublic\b)(?=.*\boverride\b)(?=.*\bbool\b)(?=.*\bbyte\b)(?=.*\bobject\b).*$
+```
+
+and
+
+```regex
+^(?=.*\bpublic\b)(?=.*\bvirtual\b)(?=.*\bbool\b)(?=.*\bbyte\b)(?=.*\bobject\b).*$
+```
+
+**OpRaiseEvent will look like:**
+
+```csharp
+OBF(byte OBF, object OBF, OBF OBF, SendOptions OBF) { }
+```
+
+There are multiple results, so look for the one matching:
+
+```csharp
+public virtual bool OpRaiseEvent(byte eventCode, object customEventContent, RaiseEventOptions raiseEventOptions, SendOptions sendOptions) { }
+```
+
+
 ## How to find get_health and set_health
 
 1. Search for `MasterRestorePlayerHealth`.
