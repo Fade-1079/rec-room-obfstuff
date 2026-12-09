@@ -63,6 +63,35 @@ public static GameObject InstantiateSceneObject
 
 The exact parameter types and method names may also vary between versions.
 
+
+Search for:
+```
+class Dodgeball
+```
+Inside the class, look for these 6 methods:
+```
+private bool OBF() { }
+
+private void OBF(bool OBF) { }
+
+private OBF OBF() { }
+
+private void OBF(OBF OBF) { }
+
+private OBF OBF() { }
+
+private void OBF(OBF OBF) { }
+```
+They should appear in this order:
+1. get_IsAlive
+2. set_IsAlive
+3. get_Thrower
+4. set_Thrower
+5. get_FirstHitPlayer
+6. set_FirstHitPlayer
+some notes: photon player, method names, parameter names and other types may be obfuscated, use the return types, parameter types, and method order to identify them.
+
+
 ## Finding Set Text
 
 ### MultiPlayerEditableText
