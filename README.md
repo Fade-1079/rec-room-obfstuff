@@ -678,4 +678,38 @@ The method directly below it should be:
 private bool IsValidHit(PhotonPlayer thrower, PhotonPlayer outPlayer) { }
 ```
 
+# Finding Get_isSpawned and Set_isSpawned (`Player` class)
+
+Find:
+
+```csharp
+private bool get_isSpawned() { }
+```
+
+The setter is:
+
+```csharp
+private void OBF(bool OBF) { }
+```
+
+# Finding GetHeadScale (`Player` class)
+
+Find `get_IsSpawning()`.
+
+The method below it should be:
+
+```csharp
+public virtual void SetHeadScale(float OBF) { }
+```
+
+`OBF` is the obfuscated parameter name for `newScaleFactor`.
+
+The method directly below `SetHeadScale` should be:
+
+```csharp
+private void OBF() { }
+```
+
+This is `GetHeadScale`.
+
 I will probably add more to this but i think this is enough
