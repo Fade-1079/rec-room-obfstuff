@@ -710,34 +710,49 @@ private void OBF() { }
 
 This is `GetHeadScale`.
 
-search for the class/struct ObscuredString in your dump.cs.
-```
+# how to find obscuredstring conversions
+
+### 1. find the class
+
+search for the class/struct `ObscuredString` in your `dump.cs`.
+
+```csharp
 // Namespace: CodeStage.AntiCheat.ObscuredTypes
 internal struct ObscuredString
 ```
 
-look through the methods inside ObscuredString. you're looking for two methods with these signatures:
+### 2. find the conversion methods
 
-string -> ObscuredString
+look through the methods inside `ObscuredString`. you're looking for two methods with these signatures:
 
-the return type is ObscuredString and the parameter is a normal string.
-```
+**string -> ObscuredString**
+
+the return type is `ObscuredString` and the parameter is a normal `string`.
+
+```csharp
 public static ObscuredString SomeRandomName(string value);
 ```
-ObscuredString -> string
 
-the return type is string and the parameter is ObscuredString.
+**ObscuredString -> string**
+
+the return type is `string` and the parameter is `ObscuredString`.
+
+```csharp
+public static string SomeRandomName(ObscuredString value);
 ```
-public static string OBF(ObscuredString value);
-```
-if the game is obfuscated, the method names might be completely random, for example: 
-```
+
+### 3. obfuscated names
+
+if the game is obfuscated, the method names might be completely random. for example:
+
+```csharp
 public static ObscuredString OBF(string OBF);
 
 public static string OBF(ObscuredString OBF);
 ```
+
 don't worry about the names, just check the return type and parameter type.
 
-that's it! the first method converts a normal string into an ObscuredString, and the second converts it back into a normal string.
+**that's it!** the first method converts a normal string into an `ObscuredString`, and the second converts it back into a normal string.
 
 I will probably add more to this but i think this is enough
