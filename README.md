@@ -648,4 +648,34 @@ private void OBF(ref bool OBF) { }
 
 This is `set_IsInitialized(bool value)`.
 
+# Finding OnDodgeballPlayerOut
+
+In the `DodgeballManager` class, find `RpcMasterRequestPlayerOut`.
+
+The method directly above `OnDodgeballPlayerHit` should be:
+
+```csharp
+private void OnDodgeballPlayerOut(PhotonPlayer thrower, PhotonPlayer outPlayer, Vector3 hitPoint) { }
+```
+
+# Finding OnDodgeballPlayerHit
+
+In the `DodgeballManager` class, find `RpcMasterRequestPlayerOut`.
+
+The method directly above it should be:
+
+```csharp
+private void OnDodgeballPlayerHit(PhotonPlayer thrower, PhotonPlayer hitPlayer, Vector3 hitPoint) { }
+```
+
+# Finding IsValidHit
+
+In the `DodgeballManager` class, find `RpcMasterRequestPlayerOut`.
+
+The method directly below it should be:
+
+```csharp
+private bool IsValidHit(PhotonPlayer thrower, PhotonPlayer outPlayer) { }
+```
+
 I will probably add more to this but i think this is enough
