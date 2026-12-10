@@ -710,6 +710,166 @@ private void OBF() { }
 
 This is `GetHeadScale`.
 
+# finding photonplayer methods in il2cpp
 
+in this part i'll go over how to find some of the methods inside the `PhotonPlayer` class.
+
+the method names might be obfuscated, so i'll use `OBF` for the obfuscated names.
+
+## finding PhotonPlayer
+
+first you need to find the photon player reference.
+
+search for something like `get_photonPlayer` and check its return type.
+
+once you have the return type, go to that class. it should be the `PhotonPlayer` class.
+
+make sure you're looking at the correct class, since names can be obfuscated.
+
+## get_Nickname and set_Nickname
+
+inside the `PhotonPlayer` class, look around the 13th and 14th methods.
+
+they should be:
+
+```csharp
+public virtual string OBF() { } // get_Nickname
+
+public virtual void OBF(string OBF) { } // set_Nickname
+```
+
+the first method returns a string and has no parameters, so this is the nickname getter.
+
+the second takes a string and returns void, so this is the nickname setter.
+
+## get_UserID and set_UserID
+
+these are located below `set_Nickname`.
+
+look for:
+
+```csharp
+public string OBF() { } // get_UserID
+
+internal void OBF(string OBF) { } // set_UserID
+```
+
+the first returns a string with no parameters.
+
+the second takes a string and returns void.
+
+in the dump i checked, these are around the 15th and 16th methods in the class.
+
+## ToStringFull
+
+the normal `ToString()` method should look like this:
+
+```csharp
+public override string ToString() { }
+```
+
+right below it, there should be another method:
+
+```csharp
+public string OBF() { } // ToStringFull
+```
+
+so it should look something like:
+
+```csharp
+public override string ToString() { }
+
+public string OBF() { } // ToStringFull
+```
+
+## get_IsInactive and set_IsInactive
+
+look for these two methods around the 11th and 12th methods in the class.
+
+```csharp
+public bool OBF() { } // get_IsInactive
+
+internal void OBF(bool OBF) { } // set_IsInactive
+```
+
+in the dump, these are below a method that looks like:
+
+```csharp
+private virtual IDictionary<object, object> OBF() { }
+```
+
+the first method returns a bool, and the second takes a bool.
+
+## get_IsLocal and set_IsLocal
+
+these should be around the 18th and 19th methods in the class.
+
+```csharp
+public bool OBF() { } // get_IsLocal
+
+protected internal void OBF(bool OBF) { } // set_IsLocal
+```
+
+again, check the return type and parameters to tell them apart from other obfuscated methods.
+
+## SetCustomProperties
+
+this method normally looks like:
+
+```csharp
+public void SetCustomProperties(
+    Hashtable propertiesToSet,
+    Hashtable expectedValues,
+    WebFlags webFlags
+) { }
+```
+
+when obfuscated, the method name and parameter names may look different, but the parameter types should still help identify it.
+
+in the dump i checked, this is the second-to-last method in the `PhotonPlayer` class.
+
+near the end of the class, you should also see:
+
+```csharp
+public void OBF(
+    Hashtable OBF,
+    Hashtable OBF,
+    WebFlags OBF
+) { } // SetCustomProperties
+
+private void OBF() { } // SetPlayerNameProperty
+```
+
+## PhotonPlayer class
+
+all of these methods are inside:
+
+```csharp
+public class PhotonPlayer :
+    IComparable<PhotonPlayer>,
+    IComparable<int>,
+    IEquatable<PhotonPlayer>,
+    IEquatable<int>
+{
+    // methods are obfuscated in the dump
+}
+```
+
+## summary
+
+| method | what to look for |
+|---|---|
+| get_Nickname | returns string, no parameters |
+| set_Nickname | takes string, returns void |
+| get_UserID | returns string, no parameters |
+| set_UserID | takes string, returns void |
+| ToStringFull | returns string, no parameters, below ToString |
+| get_IsInactive | returns bool, no parameters |
+| set_IsInactive | takes bool, returns void |
+| get_IsLocal | returns bool, no parameters |
+| set_IsLocal | takes bool, returns void |
+| SetCustomProperties | takes two Hashtables and a WebFlags |
+
+**note:** the method positions are based on the dump i checked. they can change between photon versions, game versions or builds, so dont rely on the method number alone. always check the class, return type and parameters aswell.
 
 I will probably add more to this but i think this is enough
