@@ -694,9 +694,7 @@ private void OBF(bool OBF) { }
 
 # Finding GetHeadScale (`Player` class)
 
-Find `get_IsSpawning()`.
-
-The method below it should be:
+search SetHeadScale you'll see
 
 ```csharp
 public virtual void SetHeadScale(float OBF) { }
