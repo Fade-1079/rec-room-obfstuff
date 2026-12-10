@@ -718,7 +718,7 @@ search for the class/struct `ObscuredString` in your `dump.cs`.
 
 ```csharp
 // Namespace: CodeStage.AntiCheat.ObscuredTypes
-internal struct ObscuredString
+Class ObscuredString
 ```
 
 ### 2. find the conversion methods
