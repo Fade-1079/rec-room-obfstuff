@@ -1014,4 +1014,26 @@ public class PhotonPlayer :
 
 **note:** the method positions are based on the dump i checked. they can change between photon versions, game versions or builds, so dont rely on the method number alone. always check the class, return type and parameters aswell.
 
+### Finding OnPlayerKilled and OnMiscKilledPlayer
+
+1. Open the `PaintballManager` class in the decompiled game code.
+2. Search for:
+   ```cpp
+   public override bool LocalPlayerHasGameActivity() { }
+   ```
+3. Scroll down below this method.
+4. You should find two obfuscated methods.
+
+**OnPlayerKilled**
+```cpp
+private void OBF(OBF, OBF, Weapon OBF, OBF, Vector3 OBF, Vector3 OBF, int OBF, GameCombatManager.OBF) { }
+```
+
+**OnMiscKilledPlayer**
+```cpp
+private void OBF(OBF, OBF, Vector3 OBF, GameCombatManager.OBF) { }
+```
+
+**Note:** in the `PaintballManager` class
+
 I will probably add more to this but i think this is enough
