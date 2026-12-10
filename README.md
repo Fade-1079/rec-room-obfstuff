@@ -596,4 +596,56 @@ This is `set_IsRespawning(bool value)`.
 
 This is `set_PlayerId(int value)`.
 
+# Finding Set_LastSpawnPosition
+
+In the `Player` class, find:
+
+```csharp
+public virtual Vector3 get_LastSpawnPosition() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(Vector3 OBF) { }
+```
+
+This is `set_LastSpawnPosition(Vector3 value)`.
+
+---
+
+# Finding Set_LastSpawnRotation
+
+In the `Player` class, find:
+
+```csharp
+public virtual Quaternion get_LastSpawnRotation() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(Quaternion OBF) { }
+```
+
+This is `set_LastSpawnRotation(Quaternion value)`.
+
+---
+
+# Finding Set_IsInitialized
+
+In the `Player` class, find:
+
+```csharp
+public virtual bool get_IsInitialized() { }
+```
+
+The method directly below it should be:
+
+```csharp
+private void OBF(ref bool OBF) { }
+```
+
+This is `set_IsInitialized(bool value)`.
+
 I will probably add more to this but i think this is enough
