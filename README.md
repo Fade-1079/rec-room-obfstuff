@@ -710,4 +710,34 @@ private void OBF() { }
 
 This is `GetHeadScale`.
 
+search for the class/struct ObscuredString in your dump.cs.
+```
+// Namespace: CodeStage.AntiCheat.ObscuredTypes
+internal struct ObscuredString
+```
+
+look through the methods inside ObscuredString. you're looking for two methods with these signatures:
+
+string -> ObscuredString
+
+the return type is ObscuredString and the parameter is a normal string.
+```
+public static ObscuredString SomeRandomName(string value);
+```
+ObscuredString -> string
+
+the return type is string and the parameter is ObscuredString.
+```
+public static string OBF(ObscuredString value);
+```
+if the game is obfuscated, the method names might be completely random, for example: 
+```
+public static ObscuredString OBF(string OBF);
+
+public static string OBF(ObscuredString OBF);
+```
+don't worry about the names, just check the return type and parameter type.
+
+that's it! the first method converts a normal string into an ObscuredString, and the second converts it back into a normal string.
+
 I will probably add more to this but i think this is enough
