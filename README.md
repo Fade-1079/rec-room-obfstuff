@@ -421,7 +421,7 @@ inside recroom.tools.weapons, BurstFireGun
 first method with a float arg so like:
 
 ```csharp
-private void THISISOBFUSCATEDPROBABLY(ref float THISISOBFUSCATEDPROBABLY) { }
+private void THISISOBFUSCATEDPROBABLY( float THISISOBFUSCATEDPROBABLY) { }
 ```
 
 ---
@@ -431,7 +431,7 @@ private void THISISOBFUSCATEDPROBABLY(ref float THISISOBFUSCATEDPROBABLY) { }
 regex for set annunition:
 
 ```regex
-protected\s+void\s+[A-Za-z0-9_]+\s*\(\s*(?:ref\s+)?int\s+\w+\s*,\s*(?:ref\s+)?int\s+\w+\s*\)
+protected\s+void\s+[A-Za-z0-9_]+\s*\(\s*(?:\s+)?int\s+\w+\s*,\s*(?:\s+)?int\s+\w+\s*\)
 ```
 
 below ForceAmmunitionValuesOnSpawn,
@@ -489,7 +489,7 @@ public override bool Equals(object THISISOBFUSCATEDPROBABLY) { }
 
 public override int GetHashCode() { }
 
-protected internal void THISISOBFUSCATEDPROBABLY(ref int THISISOBFUSCATEDPROBABLY) { }
+protected internal void THISISOBFUSCATEDPROBABLY( int THISISOBFUSCATEDPROBABLY) { }
 
 public bool THISISOBFUSCATEDPROBABLY(Hashtable THISISOBFUSCATEDPROBABLY, Hashtable THISISOBFUSCATEDPROBABLY, THISISOBFUSCATEDPROBABLY THISISOBFUSCATEDPROBABLY) { }
 
@@ -643,7 +643,7 @@ public virtual bool get_IsInitialized() { }
 The method directly below it should be:
 
 ```csharp
-private void OBF(ref bool OBF) { }
+private void OBF( bool OBF) { }
 ```
 
 This is `set_IsInitialized(bool value)`.
@@ -710,49 +710,6 @@ private void OBF() { }
 
 This is `GetHeadScale`.
 
-# how to find obscuredstring conversions
 
-### 1. find the class
-
-search for the class/struct `ObscuredString` in your `dump.cs`.
-
-```csharp
-// Namespace: CodeStage.AntiCheat.ObscuredTypes
-Class ObscuredString
-```
-
-### 2. find the conversion methods
-
-look through the methods inside `ObscuredString`. you're looking for two methods with these signatures:
-
-**string -> ObscuredString**
-
-the return type is `ObscuredString` and the parameter is a normal `string`.
-
-```csharp
-public static ObscuredString SomeRandomName(string value);
-```
-
-**ObscuredString -> string**
-
-the return type is `string` and the parameter is `ObscuredString`.
-
-```csharp
-public static string SomeRandomName(ObscuredString value);
-```
-
-### 3. obfuscated names
-
-if the game is obfuscated, the method names might be completely random. for example:
-
-```csharp
-public static ObscuredString OBF(string OBF);
-
-public static string OBF(ObscuredString OBF);
-```
-
-don't worry about the names, just check the return type and parameter type.
-
-**that's it!** the first method converts a normal string into an `ObscuredString`, and the second converts it back into a normal string.
 
 I will probably add more to this but i think this is enough
