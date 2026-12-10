@@ -63,7 +63,7 @@ public static GameObject InstantiateSceneObject
 
 The exact parameter types and method names may also vary between versions.
 
-# Finding Dodgeball
+# Finding Dodgeball Methods like set_Thrower, set_IsAlive etc
 
 Search for:
 ```
