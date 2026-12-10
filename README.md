@@ -710,6 +710,148 @@ private void OBF() { }
 
 This is `GetHeadScale`.
 
+# finding obscured types in il2cpp
+
+in this tutorial im going to show how to identify the conversion methods for codestage anti cheat toolkit (actk) obscured types when looking through il2cpp dumps.
+
+actk uses obscured types to make values harder to read directly from memory. some examples are `ObscuredInt`, `ObscuredFloat`, `ObscuredBool` and `ObscuredString`.
+
+the main thing to look for is the method parameters and return type. the method names are obfuscated, so i'll just call them `OBF`.
+
+## how to identify the methods
+
+when looking through a class, check for methods that use both the normal type and the obscured type.
+
+there are two conversions to look for:
+
+- normal type to obscured type
+- obscured type back to normal type
+
+the method name doesnt really matter here. the types are what tell you what the method does.
+
+## ObscuredBool
+
+the dump contains these methods:
+
+```csharp
+public static ObscuredBool OBF(ref bool value);
+public static bool OBF(ref ObscuredBool value);
+```
+
+the first method takes a normal `bool` and returns an `ObscuredBool`.
+
+the second takes an `ObscuredBool` and returns a normal `bool`.
+
+## ObscuredInt
+
+```csharp
+public static ObscuredInt OBF(ref int value);
+public static int OBF(ref ObscuredInt value);
+```
+
+same thing here, just with `int`.
+
+the first method converts an int into an `ObscuredInt`, while the second converts it back into a normal int.
+
+## ObscuredFloat
+
+```csharp
+public static ObscuredFloat OBF(ref float value);
+public static float OBF(ref ObscuredFloat value);
+```
+
+these are the two conversion methods for `ObscuredFloat`.
+
+one takes a normal float and returns the obscured version. the other takes the obscured value and returns a normal float.
+
+you might also notice that the internal `hiddenValue` field uses an int. this is part of the type's internal storage, so dont assume every field has to use the same type as the value itself.
+
+## ObscuredLong
+
+```csharp
+public static ObscuredLong OBF(ref long value);
+public static long OBF(ref ObscuredLong value);
+```
+
+these follow the same pattern as the other types.
+
+the first method returns an `ObscuredLong`, and the second returns a normal `long`.
+
+## ObscuredUInt
+
+the dump contains:
+
+```csharp
+public static ObscuredUInt OBF(ref uint value);
+```
+
+this one takes a normal `uint` and returns an `ObscuredUInt`.
+
+i couldnt identify the reverse conversion from the signatures provided, so dont assume the other methods are conversion methods just because they use `uint`.
+
+## ObscuredByte
+
+the methods shown in the dump are:
+
+```csharp
+public static byte OBF(ref byte value);
+public static byte OBF(ref byte value, ref byte key);
+```
+
+neither method returns an `ObscuredByte`, and neither takes one as a parameter.
+
+because of that, these signatures alone dont show a normal-to-obscured or obscured-to-normal conversion.
+
+there is also an instance method:
+
+```csharp
+public byte OBF();
+```
+
+this returns a normal byte, but the signature alone isnt enough to say exactly what it does.
+
+## ObscuredChar
+
+the dump contains:
+
+```csharp
+public static char OBF(ref char value);
+public static char OBF(ref char value, ref char key);
+```
+
+these methods return a normal `char`, not an `ObscuredChar`.
+
+there is also:
+
+```csharp
+public char OBF();
+```
+
+this is an instance method that returns a char. its exact purpose would need to be checked from the method implementation.
+
+## summary
+
+| type | normal to obscured | obscured to normal |
+|---|---|---|
+| ObscuredBool | found | found |
+| ObscuredInt | found | found |
+| ObscuredFloat | found | found |
+| ObscuredLong | found | found |
+| ObscuredUInt | found | not identified |
+| ObscuredByte | not identified | not identified |
+| ObscuredChar | not identified | not identified |
+
+## things to keep in mind
+
+- dont rely on the obfuscated method names.
+- check the return type and parameters.
+- `ref` is important, so dont ignore it.
+- a method using a primitive type isnt automatically a conversion method.
+- helper methods can have similar signatures, so check the implementation if its unclear.
+- these types are structs, so their handling in il2cpp can be different from normal class objects.
+
+also keep in mind that dumps can look different between game versions and actk versions, so the methods you find might not match these examples exactly.
+
 # finding photonplayer methods in il2cpp
 
 in this part i'll go over how to find some of the methods inside the `PhotonPlayer` class.
